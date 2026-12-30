@@ -143,12 +143,15 @@ The UI is served at **http://localhost:3000** and provides:
 
 ## 🛣️ API Routes
 
-| Method | Route          | Description                             |
-|--------|----------------|-----------------------------------------|
-| GET    | `/`            | Home                                    |
-| POST   | `/healthcheck` | Register a service and check its health |
-| GET    | `/services`    | Get all registered services             |
-| POST   | `/runall`      | Re-run health checks on all services    |
+| Method | Route             | Description                             |
+|--------|-------------------|-----------------------------------------|
+| GET    | `/`               | Home                                    |
+| POST   | `/healthcheck`    | Register a service and check its health |
+| GET    | `/services`       | Get all registered services             |
+| GET    | `/services/{name}`| Get a single service by name            |
+| PUT    | `/services/{name}`| Update a service and re-check its health|
+| DELETE | `/services/{name}`| Delete a service by name                |
+| POST   | `/runall`         | Re-run health checks on all services    |
 
 ---
 
@@ -175,6 +178,17 @@ curl -X POST http://localhost:8080/healthcheck \
 
 # Get all services
 curl http://localhost:8080/services
+
+# Get a single service
+curl http://localhost:8080/services/google
+
+# Update a service and re-check its health
+curl -X PUT http://localhost:8080/services/google \
+  -H "Content-Type: application/json" \
+  -d '{"Name":"google","URL":"https://google.com"}'
+
+# Delete a service
+curl -X DELETE http://localhost:8080/services/google
 
 # Re-run all health checks
 curl -X POST http://localhost:8080/runall
