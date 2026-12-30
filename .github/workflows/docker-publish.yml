@@ -48,8 +48,8 @@ jobs:
           file: devops-healthcheck/Dockerfile
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/devops-healthcheck-app:${{ steps.tag.outputs.TAG }}
-            ${{ secrets.DOCKERHUB_USERNAME }}/devops-healthcheck-app:latest
+            ${{ github.repository_owner }}/devops-healthcheck-app:${{ steps.tag.outputs.TAG }}
+            ${{ github.repository_owner }}/devops-healthcheck-app:latest
 
       # ── 7. Build and push UI image ──────────────────────────────────────────
       - name: Build and push UI image
@@ -59,15 +59,15 @@ jobs:
           file: devops-healthcheck/Dockerfile.ui
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/devops-healthcheck-ui:${{ steps.tag.outputs.TAG }}
-            ${{ secrets.DOCKERHUB_USERNAME }}/devops-healthcheck-ui:latest
+            ${{ github.repository_owner }}/devops-healthcheck-ui:${{ steps.tag.outputs.TAG }}
+            ${{ github.repository_owner }}/devops-healthcheck-ui:latest
 
       # ── 8. Update docker-compose.yml with new image tags ────────────────────
       - name: Update docker-compose with new tags
         working-directory: devops-healthcheck
         run: |
-          sed -i "s|image: .*/devops-healthcheck-app:.*|image: ${{ secrets.DOCKERHUB_USERNAME }}/devops-healthcheck-app:${{ steps.tag.outputs.TAG }}|g" docker-compose.yml
-          sed -i "s|image: .*/devops-healthcheck-ui:.*|image: ${{ secrets.DOCKERHUB_USERNAME }}/devops-healthcheck-ui:${{ steps.tag.outputs.TAG }}|g" docker-compose.yml
+          sed -i "s|image: .*/devops-healthcheck-app:.*|image: ${{ github.repository_owner }}/devops-healthcheck-app:${{ steps.tag.outputs.TAG }}|g" docker-compose.yml
+          sed -i "s|image: .*/devops-healthcheck-ui:.*|image: ${{ github.repository_owner }}/devops-healthcheck-ui:${{ steps.tag.outputs.TAG }}|g" docker-compose.yml
 
       # ── 9. Commit updated docker-compose back to repo ───────────────────────
       - name: Commit and push updated docker-compose
